@@ -1,0 +1,98 @@
+Now that we have covered the basics of the principle, let's apply it to our Invoice application.
+
+Let's say our boss came to us and said that they want invoices to be saved to a database so that we can search
+them easily. We think okay, this is easy peasy boss, just give me a second!
+
+We create the database, connect to it, and we add a save method to our InvoicePersistence class:
+
+public class InvoicePersistence{
+    Invoice invoice;
+	
+	public InvoicePersistence(Invoice invoice){
+	    this.invoice = invoice;
+	}
+	
+	public void saveToFile(String filename){
+	   //Creates a file with given name and writes the invoice
+	}
+	
+	public void saveToDatabase(){
+	   //Saves the invoice to database
+	}
+}
+if our class design obeyed the Open-Closed principle we would not need to change this class.
+
+interface InvoicePersistence{
+      public void save(Invoice invoice);
+}
+
+We change the type of InvoicePersistence to Interface and add a save method. Each persistence class will
+implement this save method.
+
+public class DatabasePersistence implements InvoicePersistence{
+
+     public void save(Invoice invoice){
+	        //Save to DB
+	 }
+}
+
+public class FilePersistence implements InvoicePersistence{
+
+   public void save(Invoice invoice){
+       //Save to file
+   }
+}
+
+
+
+
+
+
+
+
+
+/*
+OCP Rule Kya Hai?
+
+Definition:
+
+"Software entities (classes, modules, functions) should be open for extension but closed for modification."
+
+Matlab simple me:
+
+Open for extension → Tum existing code ka use karke nayi functionality add kar sako.
+
+Closed for modification → Tum existing tested code ko modify na karo.
+
+Fayde (Advantages)
+
+Bug kam honge – Purana code touch nahi karoge to already tested functionality safe rahegi.
+
+Future ready – Easily naye features add kar sakte ho without breaking old features.
+
+Maintain karna easy – Har functionality alag class me hoti hai, to code clean aur modular hota hai.
+
+Team collaboration easy – Different developers alag-alag features pe kaam kar sakte hain bina conflicts ke.
+
+Uses (Kaha apply hota hai)
+
+Payment gateways – Agar tumhare paas PayPal ka integration hai aur tum Stripe add karna chahte ho, to tum naye class banaoge instead of modifying old one.
+
+File export systems – PDF export hai, phir CSV add karna ho, to nayi class banate ho.
+
+Persistence layer – File, Database, Cloud me data save karne ka case (jaise tumne diya example).
+
+Plugins – Software me naye features plugins ke through add hote hain bina purane code ko change kiye.
+
+Iske bina nuksan (Disadvantages if not followed)
+
+Bar-bar modification – Har naye feature ke liye purana code change karna padta hai.
+
+Bug ka high risk – Old working code me change karne se nayi galtiyan aa sakti hain.
+
+Maintenance nightmare – Code messy ho jata hai, samjhna mushkil hota hai.
+
+Scalability issue – Future me naye requirements add karna mushkil ho jata hai.
+
+💡 Simple example soch – Agar tumhare ghar me TV hai jisme HDMI port hai, tum naye devices connect kar sakte ho (extension), lekin tum TV ka internal board khol ke wire change nahi karoge (modification). Yehi OCP ka funda hai.
+*/

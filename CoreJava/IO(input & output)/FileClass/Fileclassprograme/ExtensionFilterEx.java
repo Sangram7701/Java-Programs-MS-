@@ -1,0 +1,30 @@
+import java.io.File;
+import java.io.FilenameFilter;
+
+public class ExtensionFilterEx {
+    public static void main(String[] args) {
+        String dirname = "D:\\JavaManishSir\\IO(input & output)\\FileClass\\Fileclassprograme";
+        File f1 = new File(dirname);
+
+        FilenameFilter only = new ExtensionFilter("java");
+
+        String s[] = f1.list(only); // filter only java files
+
+        for (int i = 0; i < s.length; i++) {
+            System.out.println(s[i]);
+        }
+    }
+}
+
+class ExtensionFilter implements FilenameFilter {
+    String ext;
+
+    public ExtensionFilter(String ext) {
+        this.ext = "." + ext;
+    }
+
+    public boolean accept(File dir, String name) {
+        System.out.println("accept");
+        return name.endsWith(ext);
+    }
+}

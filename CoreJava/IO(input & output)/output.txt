@@ -1,0 +1,2 @@
+Hello Sangram!
+Ye character stream se byte stream mein gaya.
